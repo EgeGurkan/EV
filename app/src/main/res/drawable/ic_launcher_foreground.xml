@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- All elements grouped for scaling -->
+    <group
+        android:scaleX="0.70"
+        android:scaleY="0.70"
+        android:pivotX="54"
+        android:pivotY="54">
+
+        <!-- Sun -->
+        <path
+            android:pathData="M 30,30 m -12,0 a 12,12 0 1,1 24,0 a 12,12 0 1,1 -24,0"
+            android:fillColor="#FEF08A" />
+
+    <!-- Sparkles/Stars -->
+    <path
+        android:pathData="M 64,18 q 3,0 3,3 q 0,-3 3,-3 q -3,0 -3,-3 q 0,3 -3,3 Z
+                          M 88,48 q 4,0 4,4 q 0,-4 4,-4 q -4,0 -4,-4 q 0,4 -4,4 Z
+                          M 16,56 q 3,0 3,3 q 0,-3 3,-3 q -3,0 -3,-3 q 0,3 -3,3 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Big White Cloud Backing -->
+    <path
+        android:pathData="M 40,85 C 20,85 10,75 14,55 C 18,35 30,22 54,22 C 78,22 92,35 94,55 C 98,75 80,85 68,85 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Car Body -->
+    <path
+        android:pathData="M 16,74 
+                          C 16,64 22,54 36,49
+                          L 40,46
+                          C 46,38 72,40 76,46
+                          L 82,49
+                          C 92,54 94,64 94,74 
+                          Z"
+        android:fillColor="#7DD3FC"
+        android:strokeColor="#312E81"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round" />
+
+    <!-- Green Leaf -->
+    <path
+        android:pathData="M 46,55 
+                          C 64,55 70,68 64,70
+                          C 52,70 42,66 46,55 
+                          Z"
+        android:fillColor="#4ADE80"
+        android:strokeColor="#312E81"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round" />
+
+    <!-- Inner leaf curve -->
+    <path
+        android:pathData="M 46,68 C 54,66 60,62 64,55"
+        android:strokeColor="#312E81"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"/>
+
+    <!-- Left Wheel Outer -->
+    <path
+        android:pathData="M 28,74 m -8,0 a 8,8 0 1,1 16,0 a 8,8 0 1,1 -16,0"
+        android:fillColor="#FEF08A"
+        android:strokeColor="#312E81"
+        android:strokeWidth="4" />
+    <!-- Left Wheel Inner -->
+    <path
+        android:pathData="M 28,74 m -2,0 a 2,2 0 1,1 4,0 a 2,2 0 1,1 -4,0"
+        android:fillColor="#312E81" />
+
+    <!-- Right Wheel Outer -->
+    <path
+        android:pathData="M 72,74 m -8,0 a 8,8 0 1,1 16,0 a 8,8 0 1,1 -16,0"
+        android:fillColor="#FEF08A"
+        android:strokeColor="#312E81"
+        android:strokeWidth="4" />
+    <!-- Right Wheel Inner -->
+    <path
+        android:pathData="M 72,74 m -2,0 a 2,2 0 1,1 4,0 a 2,2 0 1,1 -4,0"
+        android:fillColor="#312E81" />
+
+    <!-- Plug cord connecting to roof -->
+    <path
+        android:pathData="M 54,46 L 46,38"
+        android:strokeColor="#312E81"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"/>
+
+    <!-- Plug Body -->
+    <path
+        android:pathData="M 38,26 L 46,34 L 40,40 L 32,32 Z"
+        android:fillColor="#4ADE80"
+        android:strokeColor="#312E81"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"/>
+
+    <!-- Plug Prongs -->
+    <path
+        android:pathData="M 36,28 L 32,24 M 40,32 L 36,28"
+        android:strokeColor="#312E81"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"/>
+
+    </group>
+
+</vector>

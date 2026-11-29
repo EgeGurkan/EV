@@ -11,12 +11,21 @@ A modern mobile application designed for Electric Vehicle (EV) owners to easily 
 *   **Favorites System:** Save your preferred charging operators or stations to access their pricing instantly.
 *   **Campaigns & Discounts:** A dedicated tab to explore current partnerships, discounts, and campaigns (e.g., Vodafone Red discounts, Togg special rates).
 *   **Promo Code Integration:** Easily copy campaign promo codes with a single tap to use in the respective operator's app.
+*   **Parking Fee (İşgaliye) Indicator:** Each operator card shows on the right whether the operator charges an idle/parking fee for staying plugged in after charging finishes (Var = yes, Yok = no).
 *   **Last Updated Timestamp:** Always know exactly when the pricing data was last refreshed.
 *   **Clean & Modern UI:** Built with a user-friendly, card-based interface and seamless bottom navigation.
 
 ## 🌐 Web Version
 
 `index.html` is a single-file web version of the app (no build step, no external resources, no cookies or analytics). It reads the same `EVChargePriceTags.txt` and `EVCampaigns.txt` files as the Android app, so updating those files updates both. Favorites, filters and the theme (System / Light / Dark / OLED) are stored only in the browser, and the last loaded data is kept for offline viewing.
+
+## 📱 Android App
+
+The Android app (Kotlin, Jetpack Compose) lives in `app/` with its Gradle files in the repository root. The workflow in `.github/workflows/main.yml` runs the price-parser and station-card tests and builds a single signed **`EV+.apk`**; the latest build is on the [Releases page](https://github.com/EgeGurkan/EV/releases). Updates to the price and campaign files do not trigger a new build, because the app downloads them at runtime.
+
+## 📄 Data Format
+
+Each operator block in `EVChargePriceTags.txt` has the operator name, optional `AC:`, `DC:` and `HPC:` lines (prices in ₺/kWh, ranges allowed) and an optional `İşgaliye Bedeli Var` / `İşgaliye Bedeli Yok` line; blocks are separated by a blank line.
 
 ## Disclaimer
 
