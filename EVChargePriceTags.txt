@@ -1,28 +1,26 @@
 Tesla
-DC: 9,90
-HPC: 9,90
+DC: 10,40
+HPC: 10,40
 
 Tesla Other
-DC: 12,30
-HPC: 12,30
+DC: 13,00
+HPC: 13,00
 
 ZES
-AC: 9,99
-DC: 12,99
-HPC: 16,49
+AC: 10,99
+DC: 12,99 - 16,49
 
 WAT
-AC: 9,99
-DC: 14,49
+AC: 9,99 - 10,99
+DC: 11,99 - 14,49
 
 Trugo
 AC: 9,95
-DC: 13,78
+DC: 12,00 - 14,98
 
 Shell ReCharge
-AC: 9,90
-DC: 13,50
-HPC: 15,99
+AC: 12,99
+DC: 13,99 - 16,99
 
 OnCharge
 AC: 9,99
@@ -34,10 +32,9 @@ DC: 13,90
 
 EŞarj
 AC: 9,90
-DC: 14,90
+DC: 9,90 - 14,90
 
 EnYakıt
-AC: 14,90
 DC: 14,90
 HPC: 14,90
 
@@ -51,13 +48,12 @@ DC: 15,90
 HPC: 15,90
 
 Astor
-AC: 9,89
-DC: 13,99
+AC: 8,99
+DC: 10,90
 
 Aksa
-AC: 9,90
-DC: 13,99
-HPC: 13,99
+AC: 9,90 - 10,90
+DC: 11,99 - 13,99
 
 Lumicle
 AC: 9,99

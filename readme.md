@@ -2,6 +2,8 @@
 
 A modern mobile application designed for Electric Vehicle (EV) owners to easily track real-time charging unit prices and discover exclusive promotional campaigns across various charging networks.
 
+**Live:** [https://egegurkan.github.io/EV/](https://egegurkan.github.io/EV/)
+
 ## ✨ Features
 
 *   **Real-Time Pricing:** Stay updated with the latest AC, DC, and HPC (High Power Charging) unit prices for major EV charging operators in Turkey (e.g., Tesla, ZES, Trugo, WAT).
@@ -11,6 +13,10 @@ A modern mobile application designed for Electric Vehicle (EV) owners to easily 
 *   **Promo Code Integration:** Easily copy campaign promo codes with a single tap to use in the respective operator's app.
 *   **Last Updated Timestamp:** Always know exactly when the pricing data was last refreshed.
 *   **Clean & Modern UI:** Built with a user-friendly, card-based interface and seamless bottom navigation.
+
+## 🌐 Web Version
+
+`index.html` is a single-file web version of the app (no build step, no external resources, no cookies or analytics). It reads the same `EVChargePriceTags.txt` and `EVCampaigns.txt` files as the Android app, so updating those files updates both. Favorites, filters and the theme (System / Light / Dark / OLED) are stored only in the browser, and the last loaded data is kept for offline viewing.
 
 ## Disclaimer
 

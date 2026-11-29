@@ -73,11 +73,11 @@
   },
   {
     "title": "WAT - Salı Mode ON Kampanyası",
-    "description": "17 Kasım'dan itibaren salı günleri AC ve DC şarjda %10 indirim.",
+    "description": "Salı günleri WAT istasyonlarında AC ve DC şarjda %10 indirim.",
     "companyName": "WAT",
     "isNew": true,
     "promoCode": null,
-    "detailedDescription": "Geçerlilik: 17 Kasım–29 Aralık 2026 arasındaki salı günleri, Türkiye saatiyle 00.00–23.59. 15 Kasım 2026 itibarıyla henüz başlamamıştır. WAT uygulamasına kayıtlı bireysel kullanıcıların, WAT'ın işlettiği AC ve DC ünitelerde kayıtlı kredi kartıyla ödediği işlemlere %10 indirim otomatik uygulanır; kod gerekmez. Şarjın salı günü başlaması esas alınır; ertesi güne uzayan işlemler de yararlanır. Roaming, kurumsal ve filo işlemleri hariçtir; başka indirimlerle birleştirilemez."
+    "detailedDescription": "Geçerlilik: 17 Kasım–29 Aralık 2026 arasındaki salı günleri, Türkiye saatiyle 00.00–23.59. WAT uygulamasına kayıtlı bireysel kullanıcıların, WAT'ın işlettiği AC ve DC ünitelerde kayıtlı kredi kartıyla ödediği işlemlere %10 indirim otomatik uygulanır; kod gerekmez. Şarjın salı günü başlaması esas alınır; ertesi güne uzayan işlemler de yararlanır. Roaming, kurumsal ve filo işlemleri hariçtir; başka indirimlerle birleştirilemez."
   },
   {
     "title": "Trugo - Togg Özel Kampanyası",
@@ -112,6 +112,46 @@
     "detailedDescription": "3 Mart 2026'dan itibaren geçerlidir; bitiş tarihi belirtilmemiştir. Voltrun üyeleri uygulamadaki Puanlarım ve İndirimlerim > İndirimlerim bölümünden iki istasyon seçer. Seçimler 3 ay değiştirilemez. İndirim yalnızca seçili istasyonlarda geçerlidir ve diğer kampanyalarla birleştirilemez."
   },
   {
+    "title": "Voltrun - Bloom and Fresh İndirimi",
+    "description": "Bloom and Fresh'te 2.000 TL ve üzeri siparişe 250 TL indirim.",
+    "companyName": "Voltrun",
+    "isNew": true,
+    "promoCode": null,
+    "detailedDescription": "Geçerlilik: 4 Kasım 2026–30 Haziran 2027. Voltrun üyelerine özel indirim kodu, bloomandfresh.com'da üye girişi yapıldıktan sonra ödeme sayfasında girilir. Tek ürün veya sepet toplamı 2.000 TL ve üzeri online siparişlerde geçerlidir. Kurumsal ve toplu siparişler hariçtir; siparişte tek indirim kullanılabilir ve diğer kampanyalarla birleştirilemez."
+  },
+  {
+    "title": "Voltrun - Ersa Saat İndirimi",
+    "description": "Ersa Saat online mağazasında mevcut indirimlere ek %20 veya %10 indirim.",
+    "companyName": "Voltrun",
+    "isNew": false,
+    "promoCode": null,
+    "detailedDescription": "Geçerlilik: 5 Ekim–31 Aralık 2026. Voltrun üyeleri ersasaat.com.tr'de sezon ürünlerinde ek %20, fırsat ürünlerinde ek %10 indirim kodu kullanabilir; site üyeliği gerekir. Kol, duvar ve masa saatlerinde geçerlidir. Nacar ve Frederique Constant markaları ile Premium, Online Özel, Sepette indirimli, Promosyonlu ve Teşhir etiketli ürünler hariçtir. Diğer kampanyalar ve hediye çekleriyle birleştirilemez."
+  },
+  {
+    "title": "Voltrun - Hankook EV Lastik Kampanyası",
+    "description": "4 adet Hankook EV lastiğine 3.000 TL Voltrun şarj kuponu.",
+    "companyName": "Voltrun",
+    "isNew": false,
+    "promoCode": null,
+    "detailedDescription": "Geçerlilik: 1 Ekim–30 Kasım 2026 arasındaki lastik alımları. Yetkili satıcı veya online kanaldan aynı faturayla tek seferde 4 adet Hankook iON veya Ventus S1 evo3 EV lastiği alan nihai kullanıcılar, fatura tarihinden itibaren en geç 30 gün içinde kampanya sayfasındaki formu fatura ile doldurmalıdır. Onaydan sonra 7 iş günü içinde SMS ile gelen kod, Voltrun uygulamasında Puanlarım & İndirimlerim menüsünden tanımlanır. Bakiye yalnızca Voltrun istasyonlarında geçerlidir; roaming hariçtir. Stoklarla sınırlıdır."
+  },
+  {
+    "title": "Voltrun - obilet İndirimi",
+    "description": "obilet'te seçili uçak, otel ve araç kiralamada 100 TL'den 4.500 TL'ye kadar indirim.",
+    "companyName": "Voltrun",
+    "isNew": false,
+    "promoCode": null,
+    "detailedDescription": "Geçerlilik: 22 Eylül–31 Aralık 2026. Voltrun kullanıcılarına özel kod, obilet mobil uygulamasında online ödemede Kupon Kodu alanına girilir. Seçili uçuşlarda 100 TL; otel rezervasyonunda tutara göre 300–4.500 TL; araç kiralamada 250 veya 600 TL indirim uygulanır. Sonradan ödemeli rezervasyonlar hariçtir; başka kampanyalarla birleştirilemez. Kod kullanımı toplam 5.000 adetle sınırlıdır."
+  },
+  {
+    "title": "Voltrun - Sigortam.net İndirimi",
+    "description": "Kaskoya %10, sağlığa %7, trafiğe %4; sigortam.net müşterilerine 6 ay %10 şarj indirimi.",
+    "companyName": "Voltrun",
+    "isNew": false,
+    "promoCode": null,
+    "detailedDescription": "Geçerlilik: 8 Aralık 2025–31 Aralık 2026. Poliçe indirimi için kod Voltrun uygulamasından alınır ve sigortam.net web sitesi, mobil uygulaması veya 444 24 00 üzerinden poliçe ödemesinde kullanılır; poliçe kodu 31 Ocak 2027'ye kadar geçerlidir. Sigortam.net'ten poliçe alan elektrikli araç kullanıcıları, aldıkları şarj kodunu 31 Aralık 2026'ya kadar Voltrun uygulamasında tanımlarsa 180 gün boyunca şarjda %10 indirim kazanır. Kodlar tek kullanımlıktır."
+  },
+  {
     "title": "EŞarj - iPhone 18 Pro Max ve PS5 Slim Çekilişi",
     "description": "Her 350 TL şarj ödemesine, 2 iPhone ve 3 PS5 için bir çekiliş hakkı.",
     "companyName": "EŞarj",
@@ -142,6 +182,14 @@
     "isNew": false,
     "promoCode": null,
     "detailedDescription": "Başlangıç ve bitiş tarihi belirtilmemiştir. Şarjdan önce EnYakıt uygulamasındaki Starbucks bölümünden kampanyaya katılmak gerekir. Kayıtlı karttan ödenen şarjlar için takvim ayında aynı plakanın her 200 kWh tüketimine bir Stars Code verilir; plaka başına aylık en fazla 10 kod kazanılır. Her kod Starbucks uygulamasında 15 yıldız yükler. Yıldızlar yüklemeden itibaren 30 gün geçerlidir; farklı plakaların tüketimleri birleştirilemez."
+  },
+  {
+    "title": "EnYakıt - TKPAY Cashback",
+    "description": "TKPAY ön ödemeli kartla yapılan şarj ödemelerine %5 nakit iade.",
+    "companyName": "EnYakıt",
+    "isNew": false,
+    "promoCode": null,
+    "detailedDescription": "Başlangıç ve bitiş tarihi belirtilmemiştir. En Yakıt ve Miles&Smiles üyesi olmak, TKPAY ön ödemeli kartı En Yakıt uygulamasında Tanımlı Kartlarım sekmesine eklemek ve uygulamanın güncel sürümünü kullanmak gerekir. Harcamanın %5'i, işlemin yapıldığı ayı takip eden ayın en geç 15. iş günü içinde TKPAY karta yüklenir. Yalnızca Türkiye'deki En Yakıt istasyonlarında ve TKPAY ön ödemeli kartlarla geçerlidir."
   },
   {
     "title": "BeeFull - Sigortam.net İndirimi",

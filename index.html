@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EV+ · Şarj Fiyatları ve Kampanyalar</title>
+<meta name="description" content="Türkiye'deki elektrikli araç şarj operatörlerinin AC, DC ve HPC birim fiyatları ile güncel kampanyaları.">
+<meta name="theme-color" content="#536DFE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23536DFE'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F9F9FE; --surface: #FFFFFF; --surface-2: #EEF2F6; --border: #E2E8F0;
+    --text: #0F172A; --muted: #64748B; --primary: #536DFE; --primary-soft: #E0E7FF; --on-primary-soft: #312E81;
+    --nav: #F8FAFC; --danger: #E11D48; --ok: #16A34A; --shadow: 0 1px 2px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.05);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1120; --surface: #111827; --surface-2: #1E293B; --border: #334155;
+    --text: #F1F5F9; --muted: #94A3B8; --primary: #8C9EFF; --primary-soft: #1E2A5A; --on-primary-soft: #C7D2FE;
+    --nav: #0F172A; --shadow: none; color-scheme: dark;
+  }
+  :root[data-theme="oled"] {
+    --bg: #000000; --surface: #000000; --surface-2: #0A0A0A; --border: #1E293B;
+    --text: #F8FAFC; --muted: #94A3B8; --primary: #8C9EFF; --primary-soft: #141A3A; --on-primary-soft: #C7D2FE;
+    --nav: #000000; --shadow: none; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  button, input, select { font: inherit; color: inherit; }
+  .app { max-width: 720px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 14px 16px 10px; }
+  .topbar { display: flex; align-items: center; gap: 8px; }
+  .chips { display: flex; gap: 8px; flex: 1; min-width: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border);
+          background: var(--surface); color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; transition: .15s; }
+  .chip svg { width: 16px; height: 16px; }
+  .chip[aria-pressed="true"] { background: var(--primary-soft); color: var(--on-primary-soft); border-color: transparent; }
+  .icon-btn { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; background: var(--surface-2); display: grid; place-items: center; cursor: pointer; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .icon-btn.spin svg { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .search { display: none; margin-top: 10px; position: relative; }
+  .search.open { display: block; }
+  .search input { width: 100%; height: 44px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); padding: 0 14px 0 40px; outline: none; }
+  .search input:focus { border-color: var(--primary); }
+  .search svg { position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; color: var(--muted); }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 14px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -.02em; }
+  .updated { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .sort { margin-top: 10px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  .sort select { height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); padding: 0 8px; }
+
+  main { padding: 4px 16px 16px; display: grid; gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
+  .station { display: flex; align-items: center; gap: 12px; }
+  .badge { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; }
+  .s-body { flex: 1; min-width: 0; }
+  .s-name { font-weight: 700; font-size: 16px; }
+  .prices { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+  .price { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+  .price b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .price svg { width: 14px; height: 14px; }
+  .price.best b { color: var(--ok); }
+  .fav { width: 40px; height: 40px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
+  .fav svg { width: 22px; height: 22px; }
+  .fav[aria-pressed="true"] { color: var(--danger); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
+
+  .camp-head { display: flex; align-items: center; gap: 10px; }
+  .camp-co { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .camp-title { font-weight: 700; font-size: 16px; margin: 2px 0 0; }
+  .new { margin-left: auto; font-size: 11px; font-weight: 800; color: #fff; background: var(--danger); padding: 3px 8px; border-radius: 999px; }
+  .camp-desc { margin: 10px 0 0; color: var(--muted); }
+  .camp-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { height: 38px; padding: 0 14px; border-radius: 12px; border: 0; cursor: pointer; font-weight: 700; font-size: 13px; }
+  .btn.primary { background: var(--primary); color: #fff; }
+  .btn.soft { background: var(--primary-soft); color: var(--on-primary-soft); }
+  .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-top: 10px; scrollbar-width: none; }
+  .filter-row .chip { flex: none; height: 32px; }
+
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--nav); border-top: 1px solid var(--border);
+             padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); }
+  nav.tabs .inner { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tab { border: 0; background: none; display: grid; justify-items: center; gap: 2px; padding: 6px 0; cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .tab .pill { width: 56px; height: 30px; border-radius: 999px; display: grid; place-items: center; transition: .15s; }
+  .tab svg { width: 22px; height: 22px; }
+  .tab[aria-selected="true"] { color: var(--text); }
+  .tab[aria-selected="true"] .pill { background: var(--primary-soft); color: var(--on-primary-soft); }
+
+  .settings h2 { font-size: 15px; margin: 0 0 10px; }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .seg button { height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13px; }
+  .seg button[aria-pressed="true"] { background: var(--primary-soft); color: var(--on-primary-soft); border-color: transparent; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .legal { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .legal a { color: var(--primary); }
+
+  dialog { border: 0; border-radius: 22px; padding: 0; width: min(520px, calc(100% - 24px)); background: var(--surface); color: var(--text); }
+  dialog::backdrop { background: rgba(2,6,23,.55); }
+  .dlg { padding: 18px; }
+  .dlg h3 { margin: 4px 0 0; font-size: 18px; }
+  .dlg h4 { margin: 16px 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .dlg p { margin: 0; white-space: pre-line; }
+  .dlg .end { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); opacity: 0;
+           background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 13px; transition: .2s; pointer-events: none; z-index: 20; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .notice { background: var(--primary-soft); color: var(--on-primary-soft); border-radius: 14px; padding: 10px 12px; font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="topbar">
+      <div class="chips" id="typeChips" role="group" aria-label="Şarj türü filtresi"></div>
+      <button class="icon-btn" id="searchBtn" aria-label="Ara" title="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" id="refreshBtn" aria-label="Yenile" title="Yenile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+    </div>
+    <div class="search" id="searchBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="searchInput" type="search" placeholder="Firma ara..." autocomplete="off"></div>
+    <div class="title-row"><h1 id="pageTitle">Birim Fiyatlar</h1><span class="updated" id="updated"></span></div>
+    <div class="sort" id="sortRow"><label for="sortSel">Sırala:</label>
+      <select id="sortSel"><option value="default">Varsayılan</option><option value="AC">En ucuz AC</option><option value="DC">En ucuz DC</option><option value="HPC">En ucuz HPC</option></select></div>
+    <div class="filter-row" id="companyChips" hidden></div>
+  </header>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<nav class="tabs" aria-label="Bölümler"><div class="inner" role="tablist">
+  <button class="tab" role="tab" data-tab="list"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></span>Liste</button>
+  <button class="tab" role="tab" data-tab="favorites"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></span>Favoriler</button>
+  <button class="tab" role="tab" data-tab="campaigns"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span>Kampanya</button>
+  <button class="tab" role="tab" data-tab="settings"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Ayarlar</button>
+</div></nav>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  // Data lives in the same repository; the Android app reads the very same files.
+  const SOURCES = {
+    prices: ['EVChargePriceTags.txt', 'https://raw.githubusercontent.com/EgeGurkan/EV/main/EVChargePriceTags.txt'],
+    campaigns: ['EVCampaigns.txt', 'https://raw.githubusercontent.com/EgeGurkan/EV/main/EVCampaigns.txt'],
+  };
+  const DISPLAY = { 'Tesla': 'Tesla (Kendi Aracı)', 'Tesla Other': 'Tesla (Diğer Araç)', 'EŞarj': 'Eşarj', 'Shell ReCharge': 'Shell Recharge' };
+  const BRAND_COLORS = ['#E11D48', '#F59E0B', '#0D9488', '#2563EB', '#4F46E5', '#D946EF', '#16A34A', '#334155', '#7C3AED', '#EA580C', '#CA8A04', '#DC2626', '#0EA5E9', '#059669', '#9333EA'];
+  const TYPES = ['AC', 'DC', 'HPC'];
+  const ICONS = {
+    AC: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>',
+    DC: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>',
+    HPC: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 2 4 13h5l-1 9 7-11h-5z"/><path d="M17 3l-2 4h3l-2 4"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+    heartFull: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  };
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('evplus.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('evplus.' + k, JSON.stringify(v)); } catch {} },
+  };
+  const state = {
+    tab: store.get('tab', 'list'),
+    filters: new Set(store.get('filters', TYPES)),
+    favorites: new Set(store.get('favorites', [])),
+    theme: store.get('theme', 'system'),
+    refreshMin: store.get('refreshMin', 0),
+    sort: store.get('sort', 'default'),
+    company: 'all',
+    query: '',
+    stations: [], campaigns: [], updated: null, error: '', loading: false,
+  };
+  if (!state.filters.size) TYPES.forEach((t) => state.filters.add(t));
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (s) => String(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+  const minPrice = (p) => { if (!p) return Infinity; const n = p.split('-').map((x) => parseFloat(x.trim().replace(',', '.'))).filter((x) => !isNaN(x)); return n.length ? Math.min(...n) : Infinity; };
+  const initials = (n) => n.replace(/\(.*?\)/g, '').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toLocaleUpperCase('tr-TR');
+  const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+  function parsePrices(text) {
+    const out = []; let cur = null;
+    const commit = () => { if (cur) { out.push(cur); cur = null; } };
+    for (const raw of text.replace(/^﻿/, '').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) { commit(); continue; }
+      const m = line.match(/^(AC|DC|HPC)\s*:\s*(.+)$/i);
+      if (m && cur) cur.prices[m[1].toUpperCase()] = m[2].trim();
+      else if (!m) { commit(); cur = { brand: line, name: DISPLAY[line] || line, id: norm(line).replace(/\s+/g, '_'), prices: {} }; }
+    }
+    commit();
+    return out.map((s, i) => ({ ...s, order: i, color: BRAND_COLORS[hash(s.brand.replace(/ Other$/, '')) % BRAND_COLORS.length] }));
+  }
+
+  async function fetchText(urls) {
+    let lastErr;
+    for (const u of urls) {
+      try {
+        const res = await fetch(u + (u.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) return await res.text();
+        lastErr = new Error('HTTP ' + res.status);
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('fetch failed');
+  }
+
+  async function load(manual) {
+    if (state.loading) return;
+    state.loading = true; $('#refreshBtn').classList.add('spin');
+    try {
+      const [p, c] = await Promise.all([fetchText(SOURCES.prices), fetchText(SOURCES.campaigns)]);
+      state.stations = parsePrices(p);
+      const camps = JSON.parse(c.replace(/^﻿/, ''));
+      state.campaigns = Array.isArray(camps) ? camps : [];
+      state.updated = new Date(); state.error = '';
+      store.set('cache', { p, c, t: state.updated.getTime() });
+      if (manual) toast('Fiyatlar ve kampanyalar güncellendi');
+    } catch (e) {
+      const cache = store.get('cache', null);
+      if (cache) {
+        state.stations = parsePrices(cache.p); state.campaigns = JSON.parse(cache.c); state.updated = new Date(cache.t);
+        state.error = 'Çevrimdışı: son kaydedilen veriler gösteriliyor.';
+      } else state.error = 'Veriler yüklenemedi. İnternet bağlantınızı kontrol edip yenileyin.';
+      if (manual) toast('Güncellenemedi');
+    } finally {
+      state.loading = false; $('#refreshBtn').classList.remove('spin'); render();
+    }
+  }
+
+  function applyTheme() {
+    const t = state.theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : state.theme;
+    document.documentElement.dataset.theme = t;
+  }
+
+  let toastT;
+  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1800); }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    toast('Kod kopyalandı!');
+  }
+
+  function visibleStations(onlyFav) {
+    const q = norm(state.query);
+    let list = state.stations.filter((s) =>
+      (!onlyFav || state.favorites.has(s.id)) &&
+      [...state.filters].some((t) => s.prices[t]) &&
+      (!q || norm(s.name).includes(q) || norm(s.brand).includes(q)));
+    if (state.sort !== 'default') list = [...list].sort((a, b) => minPrice(a.prices[state.sort]) - minPrice(b.prices[state.sort]) || a.order - b.order);
+    return list;
+  }
+
+  function stationCard(s, best) {
+    const prices = TYPES.filter((t) => state.filters.has(t) && s.prices[t]).map((t) =>
+      `<span class="price${best[t] === s.id ? ' best' : ''}" title="${t}${best[t] === s.id ? ' · listedeki en düşük' : ''}">${ICONS[t]}${t}: <b>${esc(s.prices[t])} ₺</b></span>`).join('');
+    const fav = state.favorites.has(s.id);
+    return `<article class="card station">
+      <div class="badge" style="background:${s.color}" aria-hidden="true">${esc(initials(s.name))}</div>
+      <div class="s-body"><div class="s-name">${esc(s.name)}</div><div class="prices">${prices}</div></div>
+      <button class="fav" data-fav="${esc(s.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">${fav ? ICONS.heartFull : ICONS.heart}</button>
+    </article>`;
+  }
+
+  function renderStations(onlyFav) {
+    const list = visibleStations(onlyFav);
+    const best = {};
+    for (const t of TYPES) { let m = Infinity; for (const s of list) { const v = minPrice(s.prices[t]); if (v < m) { m = v; best[t] = s.id; } } }
+    if (!list.length) {
+      return `<div class="empty">${onlyFav && !state.favorites.size ? 'Henüz favori eklemediniz. Listede kalp simgesine dokunun.' : 'Arama kriterine uygun istasyon bulunamadı.'}</div>`;
+    }
+    return list.map((s) => stationCard(s, best)).join('') +
+      `<p class="legal">Fiyatlar kWh başına ₺ cinsindendir; aralıklar konuma ve güce göre değişebilir. Şarjdan önce operatörün resmî uygulamasından doğrulayın.</p>`;
+  }
+
+  function renderCampaigns() {
+    const q = norm(state.query);
+    const list = state.campaigns.filter((c) =>
+      (state.company === 'all' || c.companyName === state.company) &&
+      (!q || norm(`${c.title} ${c.companyName} ${c.description}`).includes(q)));
+    if (!list.length) return '<div class="empty">Bu filtreye uygun kampanya yok.</div>';
+    return list.map((c) => {
+      const i = state.campaigns.indexOf(c);
+      return `<article class="card">
+        <div class="camp-head"><div><div class="camp-co">${esc(c.companyName)}</div><div class="camp-title">${esc(c.title)}</div></div>${c.isNew ? '<span class="new">YENİ</span>' : ''}</div>
+        <p class="camp-desc">${esc(c.description)}</p>
+        <div class="camp-actions">
+          <button class="btn soft" data-detail="${i}">Detaylar ve Koşullar ›</button>
+          ${c.promoCode ? `<button class="btn primary" data-copy="${i}">KODU KOPYALA · ${esc(c.promoCode)}</button>` : ''}
+        </div>
+      </article>`;
+    }).join('') + `<p class="legal">Kampanya bilgileri kamuya açık kaynaklardan derlenmiştir; katılmadan önce koşulları operatörün resmî sayfasından kontrol edin.</p>`;
+  }
+
+  function renderSettings() {
+    const themes = [['system', 'Sistem'], ['light', 'Açık'], ['dark', 'Koyu'], ['oled', 'OLED']];
+    const intervals = [[0, 'Kapalı'], [15, '15 dk'], [30, '30 dk'], [60, '60 dk']];
+    return `<section class="card settings"><h2>Tema</h2><div class="seg">${themes.map(([v, l]) => `<button data-theme-set="${v}" aria-pressed="${state.theme === v}">${l}</button>`).join('')}</div></section>
+      <section class="card settings"><h2>Sayfa açıkken otomatik yenile</h2><div class="seg">${intervals.map(([v, l]) => `<button data-refresh-set="${v}" aria-pressed="${state.refreshMin === v}">${l}</button>`).join('')}</div></section>
+      <section class="card settings legal">
+        <h2 style="color:var(--text)">Yasal Uyarı</h2>
+        EV+ bağımsız, ticari olmayan bir hobi projesidir. Gösterilen fiyat ve kampanyalar yalnızca bilgilendirme amaçlıdır; kamuya açık kaynaklardan derlenir ve eksik, gecikmeli veya hatalı olabilir. Şarj etmeden önce güncel fiyatı ve koşulları ilgili operatörün resmî uygulamasından veya sitesinden doğrulayın.
+        <br><br>EV+ hiçbir şarj operatörü, araç markası veya şirketle bağlantılı değildir; onlar tarafından desteklenmez veya onaylanmaz. Tüm marka adları sahiplerine aittir ve yalnızca operatörleri tanımlamak için kullanılır. Yazılım "olduğu gibi" sunulur; doğabilecek zararlardan sorumluluk kabul edilmez.
+        <br><br>Bu sayfa çerez, analiz veya reklam kullanmaz; favoriler ve ayarlar yalnızca tarayıcınızda saklanır.
+        <br><br><a href="https://github.com/EgeGurkan/EV" target="_blank" rel="noopener">GitHub</a> · MIT Lisansı
+      </section>`;
+  }
+
+  let autoT;
+  function restartAuto() { clearInterval(autoT); if (state.refreshMin) autoT = setInterval(() => load(false), state.refreshMin * 60000); }
+
+  function render() {
+    const tab = state.tab;
+    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    const titles = { list: 'Birim Fiyatlar', favorites: 'Favoriler', campaigns: 'Kampanyalar', settings: 'Ayarlar' };
+    $('#pageTitle').textContent = titles[tab];
+    $('#updated').textContent = state.updated ? `Güncellendi: ${state.updated.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}` : (state.loading ? 'Yükleniyor…' : '');
+    const priceTab = tab === 'list' || tab === 'favorites';
+    $('#typeChips').style.visibility = priceTab ? 'visible' : 'hidden';
+    $('#sortRow').hidden = !priceTab;
+    $('#searchBtn').hidden = tab === 'settings';
+    $('#searchInput').placeholder = tab === 'campaigns' ? 'Kampanya veya firma ara...' : 'Firma ara...';
+    const cc = $('#companyChips');
+    cc.hidden = tab !== 'campaigns';
+    if (tab === 'campaigns') {
+      const cos = [...new Set(state.campaigns.map((c) => c.companyName))];
+      cc.innerHTML = [['all', 'Tümü'], ...cos.map((c) => [c, c])].map(([v, l]) => `<button class="chip" data-company="${esc(v)}" aria-pressed="${state.company === v}">${esc(l)}</button>`).join('');
+    }
+    $('#typeChips').innerHTML = TYPES.map((t) => `<button class="chip" data-type="${t}" aria-pressed="${state.filters.has(t)}">${ICONS[t]}${t}</button>`).join('');
+    const notice = state.error ? `<div class="notice">${esc(state.error)}</div>` : '';
+    const body = tab === 'settings' ? renderSettings()
+      : !state.stations.length && !state.campaigns.length ? (state.loading ? '<div class="empty">Yükleniyor…</div>' : '')
+      : tab === 'campaigns' ? renderCampaigns() : renderStations(tab === 'favorites');
+    $('#view').innerHTML = notice + body;
+  }
+
+  function openDetail(c) {
+    $('#dlgBody').innerHTML = `<div class="camp-co">${esc(c.companyName)}</div><h3>${esc(c.title)}</h3>
+      <h4>Detaylar ve Koşullar</h4><p>${esc(c.detailedDescription || c.description)}</p>
+      ${c.promoCode ? `<h4>Kampanya Katılım Kodu</h4><button class="btn primary" id="dlgCopy">KODU KOPYALA · ${esc(c.promoCode)}</button>` : ''}
+      <div class="end"><button class="btn soft" id="dlgClose">Tamam</button></div>`;
+    const d = $('#dlg');
+    $('#dlgClose').onclick = () => d.close();
+    if (c.promoCode) $('#dlgCopy').onclick = () => copy(c.promoCode);
+    d.showModal();
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.tab) { state.tab = t.dataset.tab; store.set('tab', state.tab); window.scrollTo(0, 0); render(); }
+    else if (t.dataset.type) {
+      const k = t.dataset.type;
+      if (state.filters.has(k)) { if (state.filters.size > 1) state.filters.delete(k); } else state.filters.add(k);
+      store.set('filters', [...state.filters]); render();
+    } else if (t.dataset.fav) {
+      const id = t.dataset.fav; state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
+      store.set('favorites', [...state.favorites]); render();
+    } else if (t.dataset.company) { state.company = t.dataset.company; render(); }
+    else if (t.dataset.detail) openDetail(state.campaigns[+t.dataset.detail]);
+    else if (t.dataset.copy) copy(state.campaigns[+t.dataset.copy].promoCode);
+    else if (t.dataset.themeSet) { state.theme = t.dataset.themeSet; store.set('theme', state.theme); applyTheme(); render(); }
+    else if (t.dataset.refreshSet) { state.refreshMin = +t.dataset.refreshSet; store.set('refreshMin', state.refreshMin); restartAuto(); render(); }
+  });
+  $('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close(); });
+  $('#searchBtn').onclick = () => { const b = $('#searchBox'); b.classList.toggle('open'); if (b.classList.contains('open')) $('#searchInput').focus(); else { $('#searchInput').value = ''; state.query = ''; render(); } };
+  $('#searchInput').addEventListener('input', (e) => { state.query = e.target.value; render(); });
+  $('#refreshBtn').onclick = () => load(true);
+  $('#sortSel').value = state.sort;
+  $('#sortSel').onchange = (e) => { state.sort = e.target.value; store.set('sort', state.sort); render(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+  applyTheme(); render(); restartAuto(); load(false);
+})();
+</script>
+</body>
+</html>
