@@ -192,6 +192,14 @@
     "detailedDescription": "Başlangıç ve bitiş tarihi belirtilmemiştir. En Yakıt ve Miles&Smiles üyesi olmak, TKPAY ön ödemeli kartı En Yakıt uygulamasında Tanımlı Kartlarım sekmesine eklemek ve uygulamanın güncel sürümünü kullanmak gerekir. Harcamanın %5'i, işlemin yapıldığı ayı takip eden ayın en geç 15. iş günü içinde TKPAY karta yüklenir. Yalnızca Türkiye'deki En Yakıt istasyonlarında ve TKPAY ön ödemeli kartlarla geçerlidir."
   },
   {
+    "title": "EnYakıt - Kasım Kampanyalı Fiyat",
+    "description": "20–30 Kasım'da seçili 26 istasyonda 10,90 TL/kWh kampanyalı fiyat.",
+    "companyName": "EnYakıt",
+    "isNew": true,
+    "promoCode": null,
+    "detailedDescription": "Geçerlilik: 20–30 Kasım 2026; saat aralığı belirtilmemiştir. Ücretlendirme sayfasında listelenen 26 istasyonda (İstanbul'da 9, Ankara'da 3, Antalya ve Şanlıurfa'da 2'şer, Adana, Amasya, Aydın, Denizli, Diyarbakır, Erzurum, Gaziantep, Muğla, Rize ve Yozgat'ta birer) standart 14,90 TL/kWh yerine 10,90 TL/kWh uygulanır. Sayfada ek katılım koşulu belirtilmemiştir; istasyon listesi EnYakıt uygulamasından veya ücretlendirme sayfasından kontrol edilmelidir."
+  },
+  {
     "title": "BeeFull - Sigortam.net İndirimi",
     "description": "Yeni poliçelerde kaskoya %10, sağlığa %7, trafiğe %4 indirim.",
     "companyName": "BeeFull",
@@ -214,13 +222,5 @@
     "isNew": false,
     "promoCode": null,
     "detailedDescription": "Geçerlilik: 12 Kasım–12 Aralık 2026. Duru Park Konutları 2'nin halka açık ünitelerinde güncel soket tarifesinden %15 indirim uygulanır. Aktif ve onaylı Aksa hesabı gerekir. Kampanya, şarj başlamadan veya işlem sürerken uygulamadan seçilmelidir. Kurumsal işlemler hariçtir ve başka kampanyalarla birleştirilemez."
-  },
-  {
-    "title": "Aksa - Karaköprü Belediyesi Açılış İndirimi",
-    "description": "Karaköprü Belediyesi istasyonunda bireysel müşterilere %15 indirim.",
-    "companyName": "Aksa",
-    "isNew": false,
-    "promoCode": null,
-    "detailedDescription": "Geçerlilik: 26 Ekim–26 Kasım 2026. Karaköprü Belediyesi istasyonunun halka açık ünitelerinde güncel soket tarifesinden %15 indirim uygulanır. Aktif ve onaylı Aksa hesabı gerekir. Kampanya uygulamadan işlem öncesinde veya sırasında seçilmelidir. Kurumsal işlemler hariçtir ve başka kampanyalarla birleştirilemez."
   }
 ]
