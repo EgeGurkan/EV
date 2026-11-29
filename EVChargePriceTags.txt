@@ -1,60 +1,75 @@
 Tesla
 DC: 10,40
 HPC: 10,40
+İşgaliye Bedeli Var
 
 Tesla Other
 DC: 13,00
 HPC: 13,00
+İşgaliye Bedeli Var
 
 ZES
 AC: 10,99
 DC: 12,99 - 16,49
+İşgaliye Bedeli Var
 
 WAT
 AC: 9,99 - 10,99
 DC: 11,99 - 14,49
+İşgaliye Bedeli Yok
 
 Trugo
 AC: 9,95
 DC: 12,00 - 14,98
+İşgaliye Bedeli Var
 
 Shell ReCharge
 AC: 12,99
 DC: 13,99 - 16,99
+İşgaliye Bedeli Var
 
 OnCharge
 AC: 9,99
 DC: 13,50
+İşgaliye Bedeli Yok
 
 Voltrun
 AC: 10,90
 DC: 13,90
+İşgaliye Bedeli Var
 
 EŞarj
 AC: 9,90
 DC: 9,90 - 14,90
+İşgaliye Bedeli Var
 
 EnYakıt
 DC: 14,90
 HPC: 14,90
+İşgaliye Bedeli Yok
 
 BeeFull
 AC: 9,90
 DC: 13,99
+İşgaliye Bedeli Var
 
 5Şarj
 AC: 8,99
 DC: 15,90
 HPC: 15,90
+İşgaliye Bedeli Yok
 
 Astor
 AC: 8,99
 DC: 10,90
+İşgaliye Bedeli Var
 
 Aksa
 AC: 9,90 - 10,90
 DC: 11,99 - 13,99
+İşgaliye Bedeli Var
 
 Lumicle
 AC: 9,99
 DC: 13,49
+İşgaliye Bedeli Yok
