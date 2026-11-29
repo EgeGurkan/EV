@@ -11,3 +11,14 @@ A modern mobile application designed for Electric Vehicle (EV) owners to easily 
 *   **Promo Code Integration:** Easily copy campaign promo codes with a single tap to use in the respective operator's app.
 *   **Last Updated Timestamp:** Always know exactly when the pricing data was last refreshed.
 *   **Clean & Modern UI:** Built with a user-friendly, card-based interface and seamless bottom navigation.
+
+## Disclaimer
+
+- **Informational use only.** Prices, campaigns and promo codes are collected from publicly available sources and may be incomplete, outdated or incorrect. Always confirm the current price and campaign terms in the official app or website of the charging operator before charging. The author accepts no responsibility for any price differences, failed campaigns or costs incurred.
+- This is an independent, non-commercial hobby project. It is **not affiliated with, endorsed by or sponsored by** Tesla, ZES, Trugo, WAT, Vodafone, Togg or any other charging operator, brand or company mentioned. All names, logos and trademarks belong to their respective owners and are used only to identify the operators and their public offers.
+- If you are a rights holder and want something changed or removed, please [open an issue](https://github.com/EgeGurkan/EV/issues).
+- The software is provided **"as is", without warranty of any kind**. To the maximum extent permitted by law, the author is not liable for any damages arising from its use.
+
+## License
+
+Released under the [MIT License](LICENSE).
