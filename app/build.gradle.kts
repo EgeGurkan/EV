@@ -98,8 +98,6 @@ dependencies {
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
   implementation("androidx.work:work-runtime-ktx:2.9.0")
-  implementation("androidx.glance:glance-appwidget:1.1.0")
-  implementation("androidx.glance:glance-material3:1.1.0")
   implementation(libs.coil.compose)
   implementation("io.coil-kt:coil-svg:2.7.0")
   implementation(libs.converter.moshi)
